@@ -1,6 +1,6 @@
 # Agent Skills (`full`)
 
-This repository aggregates all standalone agent skills into a single collection. Each skill lives in its own top-level directory containing its `SKILL.md` definition, `README.md`, and any evaluation guides (`TESTING.md`) or design notes (`NOTES.md`).
+This repository aggregates all standalone agent skills into a single collection. Each skill lives in its own top-level directory containing its `SKILL.md` definition, `README.md`, optional on-demand `references/` documents, and any evaluation guides (`TESTING.md`) or design notes (`NOTES.md`).
 
 ## General Skills
 
@@ -8,6 +8,19 @@ This repository aggregates all standalone agent skills into a single collection.
 |---|---|---|---|
 | Clear Communication | [`clear-communication/`](clear-communication/) ([`SKILL.md`](clear-communication/SKILL.md)) | Help agents communicate clearly, preserve material information, and support user decisions without unnecessary cognitive effort. | [clear-communication](https://github.com/rafik-mikhail/clear-communication) |
 | Write Agent Skill | [`write-agent-skill/`](write-agent-skill/) ([`SKILL.md`](write-agent-skill/SKILL.md)) | Design, write, revise, and evaluate reusable agent skills. | [write-agent-skill](https://github.com/rafik-mikhail/write-agent-skill) |
+
+## Software & System Architecture Workflow
+
+A four-skill workflow for low-cognitive-load architecture comprehension, interactive planning, decision recording, and independent drift governance (`v0.1.0`):
+
+`Map` → `Plan` → `Record` → `Audit`
+
+| Step | Skill | Directory | Description | Reference Docs |
+|---|---|---|---|---|
+| 1 | Map Codebase Architecture | [`map-codebase-architecture/`](map-codebase-architecture/) ([`SKILL.md`](map-codebase-architecture/SKILL.md)) | Extract an evidence-backed baseline architecture map (`overview.md`: single-zoom C4 flowchart, module boundaries, layer rules, and observed violations) from an existing codebase without inventing rationale. | [`extraction-and-overview-format.md`](map-codebase-architecture/references/extraction-and-overview-format.md) |
+| 2 | Plan Architecture Change | [`plan-architecture-change/`](plan-architecture-change/) ([`SKILL.md`](plan-architecture-change/SKILL.md)) | Collaborate before coding at one zoom level at a time using a 1-screen C4 container slice (`system` zoom) or code-like skeleton (`software` zoom: directory tree, layer rules, typed stubs, and EARS invariants); skip ceremony on single-module edits and stop for approval. | [`diagramming-and-notation.md`](plan-architecture-change/references/diagramming-and-notation.md), [`brief-and-skeleton-templates.md`](plan-architecture-change/references/brief-and-skeleton-templates.md) |
+| 3 | Record Architecture Decision | [`record-architecture-decision/`](record-architecture-decision/) ([`SKILL.md`](record-architecture-decision/SKILL.md)) | Filter choices for ADR-worthiness and draft or supersede concise immutable ADRs (`Proposed` by default) with rejected alternatives, revisit triggers, and executable `Confirmation` fitness hooks. | [`adr-templates-and-fitness-hooks.md`](record-architecture-decision/references/adr-templates-and-fitness-hooks.md) |
+| 4 | Audit Architecture Drift | [`audit-architecture-drift/`](audit-architecture-drift/) ([`SKILL.md`](audit-architecture-drift/SKILL.md)) | Audit a diff, pull request, or module in read-only mode (separate from the authoring agent) against `overview.md`, accepted ADRs, approved skeletons, and boundary checks, separating deterministic blocking breaches from semantic warnings. | [`drift-taxonomy-and-checks.md`](audit-architecture-drift/references/drift-taxonomy-and-checks.md) |
 
 ## Security-Scan Triage Workflow
 
@@ -41,4 +54,4 @@ Used standalone for single-finding static-analysis review, or invoked by `valida
 
 ## Usage
 
-Copy any skill directory (or the entire repository) into your agent's skills directory so each skill is loaded from `<skill-name>/SKILL.md`. See each skill's own `README.md` for required inputs, outputs, instruction-file gists, and testing instructions.
+Copy any skill directory (or the entire repository) into your agent's skills directory so each skill is loaded from `<skill-name>/SKILL.md` along with any bundled `references/` files. See each skill's own `README.md` for required inputs, outputs, workflow links, and testing instructions.
